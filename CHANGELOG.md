@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.3](https://github.com/leandrocp/nimble_publisher_mdex/compare/v0.1.2...v0.1.3) (2026-12-29)
+
+### Bug Fixes
+
+- Set up Lumis and support Syntect and Makeup in [\#53](https://github.com/leandrocp/nimble_publisher_mdex/pull/53)
+
 ## [0.1.2](https://github.com/leandrocp/nimble_publisher_mdex/compare/v0.1.1...v0.1.2) (2026-07-16)
 
 

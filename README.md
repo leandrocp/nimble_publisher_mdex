@@ -7,8 +7,8 @@
 
 [NimblePublisher](https://hex.pm/packages/nimble_publisher) adapter for [MDEx](https://hex.pm/packages/mdex) and [Lumis](https://hex.pm/packages/lumis), with support for both static Markdown rendering and Phoenix LiveView rendering.
 
-- Syntax highlighting for 110+ languages powered by [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) via [Lumis](https://docs.lumis.sh) — install only the parsers you need, or use Syntect or Makeup
-- 120+ color themes from the Neovim ecosystem
+- Syntax highlighting with [Lumis](https://mdex.hexdocs.pm/lumis.html), [Syntect](https://mdex.hexdocs.pm/syntect.html) or [Makeup](https://mdex.hexdocs.pm/makeup.html)
+- Lumis is the default, with 110+ [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) languages and 120+ color themes from the Neovim ecosystem
 - Automatic light/dark mode
 - Static Markdown to HTML rendering
 - [Phoenix HEEx](https://hexdocs.pm/mdex/phoenix_live_view_heex.html) support when `:phoenix_live_view` is installed

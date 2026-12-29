@@ -48,6 +48,28 @@ defmodule NimblePublisherMDExTest do
              ]
     end
 
+    test "drops the options of the previous syntax highlighter when the engine changes" do
+      base = [
+        syntax_highlight: [
+          engine: :lumis,
+          opts: [formatter: {:html_inline, theme: "github_dark"}]
+        ]
+      ]
+
+      override = [syntax_highlight: [engine: :makeup]]
+
+      assert NimblePublisherMDEx.deep_merge(base, override) == override
+    end
+
+    test "keeps the engine when only its options change" do
+      base = [syntax_highlight: [engine: :syntect, opts: [theme: "Nord"]]]
+      override = [syntax_highlight: [opts: [theme: "Dracula"]]]
+
+      assert NimblePublisherMDEx.deep_merge(base, override) == [
+               syntax_highlight: [engine: :syntect, opts: [theme: "Dracula"]]
+             ]
+    end
+
     test "overrides scalar values" do
       assert NimblePublisherMDEx.deep_merge([unsafe: true], unsafe: false) == [unsafe: false]
     end

@@ -121,7 +121,8 @@ defmodule NimblePublisherMDEx do
   def deep_merge(base, override) do
     Keyword.merge(base, override, fn
       _key, base_val, override_val when is_list(base_val) and is_list(override_val) ->
-        if Keyword.keyword?(base_val) and Keyword.keyword?(override_val) do
+        if Keyword.keyword?(base_val) and Keyword.keyword?(override_val) and
+             same_engine?(base_val, override_val) do
           deep_merge(base_val, override_val)
         else
           override_val
@@ -130,5 +131,10 @@ defmodule NimblePublisherMDEx do
       _key, _base_val, override_val ->
         override_val
     end)
+  end
+
+  # Each syntax highlighter has its own `:opts`, so a different engine replaces them.
+  defp same_engine?(base, override) do
+    Keyword.get(override, :engine, base[:engine]) == base[:engine]
   end
 end

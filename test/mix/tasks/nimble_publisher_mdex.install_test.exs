@@ -91,6 +91,27 @@ defmodule Mix.Tasks.NimblePublisherMdex.InstallTest do
     assert post =~ "```elixir"
   end
 
+  test "enables the Lumis syntax highlighter" do
+    igniter =
+      test_project()
+      |> Igniter.compose_task("nimble_publisher_mdex.install", [])
+      |> apply_igniter!()
+
+    assert get_content(igniter, "config/config.exs") =~
+             "config :mdex_native, syntax_highlighter: :lumis"
+  end
+
+  test "keeps the syntax highlighter that the project already configured" do
+    config = """
+    import Config
+    config :mdex_native, syntax_highlighter: :syntect
+    """
+
+    test_project(files: %{"config/config.exs" => config})
+    |> Igniter.compose_task("nimble_publisher_mdex.install", [])
+    |> assert_unchanged("config/config.exs")
+  end
+
   test "does not modify mix.exs" do
     test_project()
     |> Igniter.compose_task("nimble_publisher_mdex.install", [])

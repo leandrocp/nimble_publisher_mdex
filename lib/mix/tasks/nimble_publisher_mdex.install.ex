@@ -6,13 +6,14 @@ if Code.ensure_loaded?(Igniter) do
     # shadow `Function` and the `Phoenix` namespace used in the generated code.
     alias Igniter.Code.Function, as: IgniterFunction
     alias Igniter.Libs.Phoenix, as: IgniterPhoenix
+    alias Igniter.Project.Config, as: IgniterConfig
 
     @shortdoc "Sets up a NimblePublisher blog with MDEx"
 
     @moduledoc """
     #{@shortdoc}
 
-    Creates a blog module, sample post, and LiveView pages.
+    Creates a blog module, sample post, and LiveView pages, and enables Lumis in `config/config.exs`.
 
     ## Example
 
@@ -45,6 +46,7 @@ if Code.ensure_loaded?(Igniter) do
       day = today.day |> to_string() |> String.pad_leading(2, "0")
 
       igniter
+      |> IgniterConfig.configure_new("config.exs", :mdex_native, [:syntax_highlighter], :lumis)
       |> create_post_module(app_name, post_module)
       |> create_blog_module(app_name, blog_module, post_module)
       |> create_sample_post(year, month, day)

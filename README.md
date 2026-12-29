@@ -7,7 +7,7 @@
 
 [NimblePublisher](https://hex.pm/packages/nimble_publisher) adapter for [MDEx](https://hex.pm/packages/mdex) and [Lumis](https://hex.pm/packages/lumis), with support for both static Markdown rendering and Phoenix LiveView rendering.
 
-- Syntax highlighting for 110+ languages powered by [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) via [Lumis](https://docs.lumis.sh) — install only the parsers you need
+- Syntax highlighting for 110+ languages powered by [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) via [Lumis](https://docs.lumis.sh) — install only the parsers you need, or use Syntect or Makeup
 - 120+ color themes from the Neovim ecosystem
 - Automatic light/dark mode
 - Static Markdown to HTML rendering
@@ -48,7 +48,7 @@ Run the installer to scaffold everything:
 mix igniter.install nimble_publisher_mdex
 ```
 
-This will add the dependency and generate a blog module, sample post, and LiveView. Then add the color-scheme meta tag to your root layout:
+This will add the dependency, enable Lumis, and generate a blog module, sample post, and LiveView. Then add the color-scheme meta tag to your root layout:
 
 ```html
 <meta name="color-scheme" content="light dark">
@@ -76,7 +76,7 @@ use NimblePublisher,
   html_converter: NimblePublisherMDEx
 ```
 
-Remove the `:highlighters` option and any `makeup_*` dependencies — MDEx uses Lumis for syntax highlighting. Install the language parsers you need as described below.
+Remove the `:highlighters` option, and any `makeup_*` dependencies unless you choose Makeup. Then set up a [syntax highlighter](#syntax-highlighting).
 
 Add the color-scheme meta tag to your root layout:
 
@@ -84,7 +84,17 @@ Add the color-scheme meta tag to your root layout:
 <meta name="color-scheme" content="light dark">
 ```
 
-### Language parsers
+### Syntax highlighting
+
+MDEx supports three syntax highlighters. NimblePublisherMDEx uses Lumis unless you choose another one.
+
+#### Lumis
+
+The installer enables [Lumis](https://mdex.hexdocs.pm/lumis.html) for you. If you did not use it, add this to `config/config.exs`:
+
+```elixir
+config :mdex_native, syntax_highlighter: :lumis
+```
 
 NimblePublisherMDEx does not bundle language parsers or install them through its installer. With Lumis 0.9+, add the `lumis_wasm_*` packages for the languages used in your code blocks to your application's dependencies. For example, to highlight Elixir:
 
@@ -100,6 +110,30 @@ end
 Run `mix deps.get` after adding parsers. Languages without an installed parser render as plain text inside the themed code block; Lumis does not download missing parsers at runtime. Markdown rendering works without any parsers.
 
 See the [Lumis Elixir guide](https://docs.lumis.sh/usage/elixir) for setup and the [language catalog](https://docs.lumis.sh/reference/languages) for parser packages and bundles. Some languages inject others, such as comments inside Elixir or CSS and JavaScript inside HTML; install those parsers too if you want them highlighted.
+
+#### Syntect
+
+[Syntect](https://mdex.hexdocs.pm/syntect.html) includes its languages and themes:
+
+```elixir
+config :mdex_native, syntax_highlighter: :syntect
+
+config :nimble_publisher_mdex,
+  mdex_opts: [
+    syntax_highlight: [engine: :syntect, opts: [theme: "Catppuccin Macchiato"]]
+  ]
+```
+
+#### Makeup
+
+[Makeup](https://mdex.hexdocs.pm/makeup.html) needs MDEx 0.16 or later and a lexer for each language, such as `{:makeup_elixir, "~> 1.0"}`. It does not need the `:mdex_native` config:
+
+```elixir
+config :nimble_publisher_mdex,
+  mdex_opts: [syntax_highlight: [engine: :makeup]]
+```
+
+It writes CSS classes and no colors, so add a [stylesheet](https://mdex.hexdocs.pm/makeup.html#stylesheet) to your page.
 
 ## Configuration
 
